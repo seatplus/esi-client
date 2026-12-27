@@ -187,6 +187,18 @@ it('getCharactersCharacterIdSkillqueue returns an empty array for an empty queue
         ->and($result->data)->toBeEmpty();
 });
 
+it('returns the number that the wallet endpoint sends', function (string $raw, float $balance) {
+    $fetcher = mock(GuzzleFetcher::class);
+    $fetcher->shouldReceive('call')->once()->andReturn(makeEsiResponse($raw));
+
+    $client = makeAuthedClient($fetcher, ['esi-wallet.read_character_wallet.v1']);
+
+    expect($client->wallet()->getCharactersCharacterIdWallet(123)->data)->toBe($balance);
+})->with([
+    'a balance' => ['29500.01', 29500.01],
+    'an empty wallet' => ['0.0', 0.0],
+]);
+
 it('getCharactersCharacterIdSkillqueue requires the read_skillqueue scope', function () {
     $fetcher = mock(GuzzleFetcher::class);
     $fetcher->shouldNotReceive('call');

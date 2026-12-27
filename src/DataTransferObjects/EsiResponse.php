@@ -18,6 +18,9 @@ class EsiResponse
      */
     public object $data;
 
+    /** Like $data, but a plain number such as the wallet balance is not wrapped in an object. */
+    public readonly mixed $payload;
+
     public ?int $errorLimitRemain;
 
     public ?int $errorLimitReset;
@@ -69,7 +72,9 @@ class EsiResponse
         $this->errorMessage = $this->parseErrorMessage($raw);
         $this->cacheLoaded = $this->isCachedLoad();
 
-        $this->data = (object) json_decode($raw);
+        $payload = json_decode($raw);
+        $this->data = (object) $payload;
+        $this->payload = is_scalar($payload) ? $payload : $this->data;
     }
 
     public function isCachedLoad(): bool
