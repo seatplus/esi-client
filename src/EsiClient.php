@@ -293,7 +293,7 @@ class EsiClient implements EsiTransportInterface
         }
 
         return new EsiRawResponse(
-            data: $response->data,
+            data: $response->payload,
             isCachedLoad: $response->isCachedLoad(),
             pages: $response->pages ?? 1,
             cursor: $cursor,

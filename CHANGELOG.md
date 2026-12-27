@@ -3,7 +3,14 @@
 All notable changes to `esi-client` will be documented in this file.
 Releases before 5.0.0 are documented in the [GitHub releases](https://github.com/seatplus/esi-client/releases).
 
-## 5.0.0 - unreleased
+## 5.0.1 - unreleased
+
+### Fixed
+
+- **A response that is a plain number stays a number.** It was wrapped in an object, so
+  `getCharactersCharacterIdWallet()` raised a warning and returned `1.0` instead of the balance.
+
+## 5.0.0
 
 `5.x` is the PHP 8.5 line and tracks `seatplus/esi-schema` `^4.1 || ^5.0`. `4.x` remains on PHP 8.3+
 and ESI `2025-12-16` and receives bug fixes only.
