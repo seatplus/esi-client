@@ -1,3 +1,7 @@
+> [!CAUTION]
+> **End-of-life.** This branch is no longer maintained and receives no updates, including security fixes. Only the latest Seatplus 5.x release is supported.
+> To install the current version, see https://seatplus.net/docs/installation.
+
 # Esi-Client
 
 [![Latest Stable Version](https://poser.pugx.org/seatplus/esi-client/v/stable)](https://packagist.org/packages/seatplus/esi-client)
